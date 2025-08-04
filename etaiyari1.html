@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Teacher Profile</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0; padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background: #f4f7fa;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .container {
+      display: flex;
+      flex: 1;
+    }
+
+    .sidebar {
+      width: 220px;
+      background: #007B7F;
+      color: white;
+      min-height: 100vh;
+      padding: 20px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sidebar h2 {
+      font-size: 20px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .nav-item {
+      padding: 12px 20px;
+      color: white;
+      text-decoration: none;
+      display: block;
+      border-radius: 5px;
+    }
+
+    .nav-item:hover,
+    .nav-item.active {
+      background: white;
+      color: #007B7F;
+    }
+
+    .main {
+      flex: 1;
+      padding: 20px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 20px;
+      border-bottom: 1px solid #ccc;
+      background: #ffffff;
+    }
+
+    .topbar ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .topbar ul li a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+    }
+
+    .topbar button {
+      background: #007B7F;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .profile-section {
+      margin-top: 30px;
+      text-align: center;
+    }
+
+    .profile-img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: #ddd;
+      margin: auto;
+    }
+
+    .profile-section h1 {
+      margin: 10px 0;
+    }
+
+    .profile-buttons {
+      margin: 20px auto;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .profile-buttons button {
+      background: white;
+      border: 2px solid black;
+      border-radius: 10px;
+      padding: 10px 30px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .details {
+      margin-top: 30px;
+      display: flex;
+      justify-content: center;
+      gap: 100px;
+      text-align: left;
+      flex-wrap: wrap;
+    }
+
+    .details div {
+      max-width: 300px;
+    }
+
+    .details p {
+      margin: 10px 0;
+    }
+
+    .update-button {
+      margin-top: 30px;
+      text-align: center;
+    }
+
+    .update-button button {
+      background: #007B7F;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        min-height: auto;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-around;
+        padding: 10px;
+      }
+
+      .main {
+        padding: 10px;
+      }
+
+      .topbar ul {
+        justify-content: center;
+        gap: 10px;
+      }
+
+      .update-button {
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <ul>
+      <li><a href="#">Index</a></li>
+      <li><a href="#">Display</a></li>
+      <li><a href="#">Update</a></li>
+      <li><a href="#">Buy</a></li>
+      <li><a href="#">Showfilep</a></li>
+      <li><a href="#">Class12</a></li>
+    </ul>
+    <div>
+      <button onclick="logout()">👤 Log out</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="sidebar">
+      <div>
+        <h2>🌟 Logo</h2>
+        <a href="#" class="nav-item active">Display</a>
+        <a href="#" class="nav-item">Index</a>
+        <a href="#" class="nav-item">Update</a>
+        <a href="#" class="nav-item">Buy</a>
+        <a href="#" class="nav-item">Showfilep</a>
+        <a href="#" class="nav-item">Class12</a>
+      </div>
+      <a href="#" class="nav-item" onclick="logout()">⇦ Log out</a>
+    </div>
+
+    <div class="main">
+      <div class="profile-section">
+        <div class="profile-img"></div>
+        <h1 id="username-display">xyz singh</h1>
+
+        <div class="profile-buttons">
+          <button onclick="alert('Showing orders...')">🛒 orders</button>
+          <button onclick="alert('Opening store...')">🛍️ store</button>
+        </div>
+      </div>
+
+      <div class="details">
+        <div>
+          <p><strong>Name:</strong> <span id="name">Alice Johnson</span></p>
+          <p><strong>Password:</strong> ********</p>
+          <p><strong>Email:</strong> <span id="email">alice.johnson@university.edu</span></p>
+          <p><strong>Exam:</strong> <span id="exam">Calculus I (A+)</span></p>
+        </div>
+        <div>
+          <p><strong>Username:</strong> <span id="username">alicej</span></p>
+          <p><strong>Postal Code:</strong> <span id="postal">MIN 2P3</span></p>
+          <p><strong>Phone:</strong> <span id="phone">+1 (555)-123-4567</span></p>
+          <p><strong>Gender:</strong> <span id="gender">Female</span></p>
+        </div>
+      </div>
+
+      <div class="update-button">
+        <button onclick="updateDetails()">Update Details</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function updateDetails() {
+      const fields = [
+        { id: "name", label: "Enter your name" },
+        { id: "email", label: "Enter your email" },
+        { id: "exam", label: "Enter your exam detail" },
+        { id: "username", label: "Enter your username" },
+        { id: "postal", label: "Enter your postal code" },
+        { id: "phone", label: "Enter your phone number" },
+        { id: "gender", label: "Enter your gender" },
+      ];
+
+      fields.forEach(field => {
+        const current = document.getElementById(field.id).textContent;
+        const updated = prompt(field.label + ":", current);
+        if (updated !== null && updated.trim() !== "") {
+          document.getElementById(field.id).textContent = updated.trim();
+        }
+      });
+
+      alert("Details updated successfully!");
+    }
+
+    function logout() {
+      alert("Logging out...");
+      // Add actual logout logic or redirection here
+    }
+  </script>
+</body>
+</html>
